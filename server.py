@@ -27,7 +27,7 @@ def valid(url):
     return h in ('tiktok.com','www.tiktok.com','m.tiktok.com') and bool(re.fullmatch(r'/(@[\w.-]+/video/\d+|t/[\w-]+)/?',p))
 
 def download(url,mode,folder):
-    args=['yt-dlp','--ignore-config','--no-playlist','--playlist-items','1',
+    args=['yt-dlp','--ignore-config','--js-runtimes','node','--no-playlist','--playlist-items','1',
           '--match-filter','!is_live','--socket-timeout','20','--retries','2',
           '--max-filesize','500M','--no-progress','--restrict-filenames',
           '-o',str(folder/'%(title).85s-%(id).30s.%(ext)s')]

@@ -1,0 +1,5 @@
+const fs=require('fs')
+const api=new URL(process.env.API_URL)
+if(api.protocol!=='https:' || api.href!==api.origin+'/')throw Error('Set API_URL to the HTTPS backend origin')
+fs.mkdirSync('dist',{recursive:true})
+fs.writeFileSync('dist/index.html',fs.readFileSync('index.html','utf8').replace('__API__',api.origin))
