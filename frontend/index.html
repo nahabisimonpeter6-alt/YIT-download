@@ -15,11 +15,11 @@ label{font-size:14px;font-weight:650;margin-bottom:10px}.row{background:#f7f7fc;
 <span><svg viewBox="0 0 24 24"><path d="M14 3v13a5 5 0 1 1-5-5M14 3q1 6 7 6" stroke="black" stroke-width="4" fill="none"/></svg>TikTok</span></nav>
 <h1>Save videos <em>your way.</em></h1><p>Paste a video link and choose MP4 video or MP3 audio.</p>
 <form><label for="url">Video link</label><div class="row"><input id="url" type="url" required placeholder="Paste your link here" maxlength="2048"><button type="button" id="paste">Paste</button></div>
-<label for="key" style="margin-top:14px">Access key</label><div class="row"><input type="password" id="key" required autocomplete="off" placeholder="Enter your download key"></div><section><select id="mode" aria-label="Format and quality"><option value="best">MP4 · Best quality</option><option value="1080">MP4 · Prefer 1080p or lower</option><option value="720">MP4 · Prefer 720p or lower</option><option value="mp3">MP3 · Audio only</option></select><button id="go">Download ↓</button></section>
+<section><select id="mode" aria-label="Format and quality"><option value="best">MP4 · Best quality</option><option value="1080">MP4 · Prefer 1080p or lower</option><option value="720">MP4 · Prefer 720p or lower</option><option value="mp3">MP3 · Audio only</option></select><button id="go">Download ↓</button></section>
 <output aria-live="polite"></output></form>
 <small>Only save media you own or have permission to download.</small>
 <details id="help"><summary>How to download a video</summary><ol><li>Open a public video, Short or Reel and choose Share → Copy link.</li><li>Paste the link above and choose a format. Quality depends on the source.</li><li>Click Download and keep this page open while the file is prepared. Check your browser’s downloads when ready.</li></ol><p>Private posts, live streams and videos requiring sign-in may be unavailable. Try Best quality if a resolution fails.</p></details>
-</main><footer>YIT Dowload · Private web edition</footer>
+</main><footer>YIT Dowload · YouTube · Instagram · TikTok</footer>
 <script>
 const $=s=>document.querySelector(s),field=$('#url'),statusBox=$('output'),go=$('#go')
 $('#paste').onclick=async()=>{try{field.value=(await navigator.clipboard.readText()).trim();statusBox.textContent=''}catch{field.focus();statusBox.textContent='Use Ctrl+V or long-press the link field to paste.'}}
@@ -29,7 +29,7 @@ $('form').onsubmit=async e=>{
  go.textContent='Preparing…'
  statusBox.textContent='Fetching and converting media. Keep this tab open.'
  try{
- const r=await fetch('__API__/download',{method:'POST',headers:{Authorization:'Bearer '+$('#key').value.trim(),'Content-Type':'application/json'},body:JSON.stringify({url:field.value.trim(),mode:$('#mode').value})})
+ const r=await fetch('__API__/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:field.value.trim(),mode:$('#mode').value})})
  if(!r.ok){statusBox.textContent=await r.text();return}
  const a=document.createElement('a')
  a.download='YIT-'+Date.now()+($('#mode').value==='mp3'?'.mp3':'.mp4')
