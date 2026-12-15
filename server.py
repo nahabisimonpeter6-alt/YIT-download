@@ -41,6 +41,7 @@ def download(url,mode,folder):
     ext='mp3' if mode=='mp3' else 'mp4'
     files=list(folder.glob('*.'+ext))
     if result.returncode or not files:
+        print("YIT ERROR:", result.stderr.decode(errors="replace")[-2000:], result.stdout.decode(errors="replace")[-500:], flush=True)
         raise ValueError('Could not fetch this video. Try Best quality or another public video. Sign-in, live streams, size limits or platform restrictions may prevent downloading.')
     return files[0]
 
